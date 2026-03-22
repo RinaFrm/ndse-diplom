@@ -1,0 +1,21 @@
+services:
+  mongo:
+    image: mongo:6
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    env_file:
+      - .env
+    ports:
+      - "${HTTP_PORT:-3000}:${HTTP_PORT:-3000}"
+
+volumes:
+  mongo_data:
